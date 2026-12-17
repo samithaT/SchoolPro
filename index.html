@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SchoolPro - School Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2>🏫 SchoolPro</h2>
+
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#students">Students</a>
+            <a href="#teachers">Teachers</a>
+            <a href="#classes">Classes</a>
+            <a href="#attendance">Attendance</a>
+            <a href="#grades">Grades</a>
+            <a href="#fees">Fees</a>
+           <a href="#timetable">Timetable</a>
+           <a href="#reports">Reports</a>
+           <a href="#communication">Parent Communication</a>
+           <a href="#login">Login / Register</a>
+        </nav>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header>
+            <h1>School Management Dashboard</h1>
+            <p>Welcome to SchoolPro Admin Panel</p>
+        </header>
+
+
+      <!-- Dashboard -->
+<section id="dashboard">
+
+    <h2>Dashboard</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <p id="totalStudents">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Teachers</h3>
+            <p id="totalTeachers">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Classes</h3>
+            <p id="totalClasses">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Attendance</h3>
+            <p id="totalAttendance">0%</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- Other Modules -->
+        <section id="students">
+
+    <h2>Student Management</h2>
+
+    <div class="student-form">
+
+        <input type="text" id="studentName"
+        placeholder="Student Name">
+
+        <input type="text" id="studentClass"
+        placeholder="Class">
+
+        <input type="text" id="studentSection"
+        placeholder="Section">
+
+        <input type="text" id="parentName"
+        placeholder="Parent Name">
+
+        <button onclick="addStudent()">Add Student</button>
+
+    </div>
+
+    <input type="text" id="searchStudent"
+    placeholder="Search Student..."
+    onkeyup="displayStudents()">
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Class</th>
+                <th>Section</th>
+                <th>Parent</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentList"></tbody>
+
+    </table>
+
+</section>
+
+        <section id="teachers">
+
+    <h2>Teacher Management</h2>
+
+    <div class="teacher-form">
+
+        <input type="text" id="teacherName"
+        placeholder="Teacher Name">
+
+        <input type="text" id="teacherSubject"
+        placeholder="Subject">
+
+        <input type="text" id="teacherClass"
+        placeholder="Class Assigned">
+
+        <input type="email" id="teacherEmail"
+        placeholder="Email">
+
+        <button onclick="addTeacher()">Add Teacher</button>
+
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Subject</th>
+                <th>Class</th>
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="teacherList"></tbody>
+    </table>
+
+</section>
+
+        
+<section id="classes">
+
+    <h2>Class & Section Management</h2>
+
+    <div class="class-form">
+
+        <input type="text" id="className"
+        placeholder="Class Name (Example: Class 5)">
+
+        <input type="text" id="classSection"
+        placeholder="Section (A, B, C)">
+
+        <input type="text" id="classTeacher"
+        placeholder="Class Teacher Name">
+
+        <button onclick="addClass()">Add Class</button>
+
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Class</th>
+                <th>Section</th>
+                <th>Class Teacher</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="classList"></tbody>
+    </table>
+
+</section>
+
+
+        
+<section id="attendance">
+
+    <h2>Attendance Management</h2>
+
+    <div class="attendance-form">
+
+        <label>Select Student:</label>
+        <select id="attendanceStudent">
+            <option value="">Select Student</option>
+        </select>
+
+        <label>Date:</label>
+        <input type="date" id="attendanceDate">
+
+        <label>Status:</label>
+        <select id="attendanceStatus">
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+        </select>
+
+        <button onclick="markAttendance()">Mark Attendance</button>
+
+    </div>
+
+    <h3>Attendance Records</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student Name</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="attendanceList"></tbody>
+    </table>
+
+</section>
+
+
+        
+<section id="grades">
+
+    <h2>Grade Management</h2>
+
+    <div class="grade-form">
+
+        <select id="gradeStudent">
+            <option value="">Select Student</option>
+        </select>
+
+        <select id="gradeSubject">
+            <option value="">Select Subject</option>
+            <option>Mathematics</option>
+            <option>Science</option>
+            <option>English</option>
+            <option>Social Studies</option>
+            <option>Computer Science</option>
+        </select>
+
+        <input type="number" id="studentMarks"
+        placeholder="Enter Marks" min="0" max="100">
+
+        <button onclick="addGrade()">Add Grade</button>
+
+    </div>
+
+    <h3>Student Grade Records</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Subject</th>
+                <th>Marks</th>
+                <th>Grade</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="gradeList"></tbody>
+    </table>
+
+</section>
+
+
+        <section id="fees" class="content-section">
+    <h2>Fee Management</h2>
+
+    <div class="student-form">
+        <select id="feeStudent">
+            <option value="">Select Student</option>
+        </select>
+
+        <select id="feeType">
+            <option value="">Select Fee Type</option>
+            <option value="Tuition">Tuition Fee</option>
+            <option value="Transport">Transport Fee</option>
+            <option value="Library">Library Fee</option>
+            <option value="Sports">Sports Fee</option>
+            <option value="Examination">Examination Fee</option>
+        </select>
+
+        <input type="number" id="feeAmount" placeholder="Enter Amount">
+
+        <select id="feeStatus">
+            <option value="Paid">Paid</option>
+            <option value="Pending">Pending</option>
+        </select>
+
+        <input type="date" id="feeDate">
+
+        <button onclick="addFee()">Add Fee</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Fee Type</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="feeList"></tbody>
+    </table>
+</section>
+
+        <section id="timetable" class="content-section">
+    <h2>Timetable Management</h2>
+
+    <div class="student-form">
+        <input type="text" id="timeClass" placeholder="Enter Class">
+
+        <input type="text" id="timeSubject" placeholder="Enter Subject">
+
+        <input type="text" id="timeTeacher" placeholder="Enter Teacher">
+
+        <select id="timeDay">
+            <option value="">Select Day</option>
+            <option>Monday</option>
+            <option>Tuesday</option>
+            <option>Wednesday</option>
+            <option>Thursday</option>
+            <option>Friday</option>
+            <option>Saturday</option>
+        </select>
+
+        <input type="time" id="timeStart">
+
+        <input type="time" id="timeEnd">
+
+        <button onclick="addTimetable()">Add Timetable</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Class</th>
+                <th>Subject</th>
+                <th>Teacher</th>
+                <th>Day</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="timetableList"></tbody>
+    </table>
+</section>
+
+        <section id="reports" class="content-section">
+
+    <h2>School Reports</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <p id="reportStudents">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Teachers</h3>
+            <p id="reportTeachers">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Classes</h3>
+            <p id="reportClasses">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Attendance Records</h3>
+            <p id="reportAttendance">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Fee Records</h3>
+            <p id="reportFees">0</p>
+        </div>
+
+        <div class="card">
+            <h3>Total Grade Records</h3>
+            <p id="reportGrades">0</p>
+        </div>
+
+    </div>
+
+    <button onclick="generateReport()">Generate Report</button>
+
+</section>
+        <!-- Parent Communication -->
+<section id="communication" class="content-section">
+
+    <h2>Parent Communication</h2>
+
+    <div class="student-form">
+
+        <input type="text" id="messageTitle"
+        placeholder="Enter Announcement Title">
+
+        <textarea id="messageContent"
+        placeholder="Enter Message"></textarea>
+
+        <input type="date" id="messageDate">
+
+        <button onclick="addMessage()">Send Announcement</button>
+
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Message</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="messageList"></tbody>
+    </table>
+
+</section>
+
+<!-- Login and Registration -->
+<section id="login" class="content-section">
+
+    <h2>Admin Login</h2>
+
+    <div class="student-form">
+
+        <input type="email" id="loginEmail"
+        placeholder="Enter Email">
+
+        <input type="password" id="loginPassword"
+        placeholder="Enter Password">
+
+        <button onclick="loginUser()">Login</button>
+
+    </div>
+
+    <h2>Admin Registration</h2>
+
+    <div class="student-form">
+
+        <input type="text" id="registerName"
+        placeholder="Enter Name">
+
+        <input type="email" id="registerEmail"
+        placeholder="Enter Email">
+
+        <input type="password" id="registerPassword"
+        placeholder="Create Password">
+
+        <button onclick="registerUser()">Register</button>
+
+    </div>
+
+    <p id="loginMessage"></p>
+
+</section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
